@@ -1,0 +1,124 @@
+#Scientific Calculator Package
+import math
+
+def add(a, b):
+    return a + b
+
+def subtract(a, b):
+    return a - b
+
+def multiply(a, b):
+    return a * b
+
+def divide(a, b):
+    return a / b
+
+def square_root(a):
+    return math.sqrt(a)
+
+def power(a, b):
+    return a ** b
+
+print("1. Addition")
+print("2. Subtraction")
+print("3. Multiplication")
+print("4. Division")
+print("5. Square Root")
+print("6. Power")
+
+choice = int(input("Enter your choice: "))
+
+if choice == 1:
+    a = float(input("Enter first number: "))
+    b = float(input("Enter second number: "))
+    print("Result =", add(a, b))
+
+elif choice == 2:
+    a = float(input("Enter first number: "))
+    b = float(input("Enter second number: "))
+    print("Result =", subtract(a, b))
+
+elif choice == 3:
+    a = float(input("Enter first number: "))
+    b = float(input("Enter second number: "))
+    print("Result =", multiply(a, b))
+
+elif choice == 4:
+    a = float(input("Enter first number: "))
+    b = float(input("Enter second number: "))
+    print("Result =", divide(a, b))
+
+elif choice == 5:
+    a = float(input("Enter number: "))
+    print("Result =", square_root(a))
+
+elif choice == 6:
+    a = float(input("Enter number: "))
+    b = float(input("Enter power: "))
+    print("Result =", power(a, b))
+
+else:
+    print("Invalid choice")
+
+#Hospital Appoinment Management System
+appointments = []
+
+def book_appointment():
+    name = input("Enter patient name: ")
+    doctor = input("Enter doctor name: ")
+    date = input("Enter appointment date: ")
+
+    appointment = [name, doctor, date]
+    appointments.append(appointment)
+
+    print("Appointment booked successfully!")
+
+
+def view_appointments():
+    if len(appointments) == 0:
+        print("No appointments found")
+    else:
+        print("\nAppointments:")
+        for a in appointments:
+            print("Patient:", a[0])
+            print("Doctor:", a[1])
+            print("Date:", a[2])
+            print("----------------")
+
+
+def cancel_appointment():
+    name = input("Enter patient name: ")
+
+    for a in appointments:
+        if a[0] == name:
+            appointments.remove(a)
+            print("Appointment cancelled")
+            return
+
+    print("Appointment not found")
+
+
+while True:
+    print("\n--- Hospital Appointment System ---")
+    print("1. Book Appointment")
+    print("2. View Appointments")
+    print("3. Cancel Appointment")
+    print("4. Exit")
+
+    choice = int(input("Enter your choice: "))
+
+    if choice == 1:
+        book_appointment()
+
+    elif choice == 2:
+        view_appointments()
+
+    elif choice == 3:
+        cancel_appointment()
+
+    elif choice == 4:
+        print("Thank you!")
+        break
+
+    else:
+        print("Invalid choice")
